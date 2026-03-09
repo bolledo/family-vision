@@ -1,0 +1,1353 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Árbol de Valor Familiar — Diego & Paz</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Inter:wght@300;400;500;600&display=swap');
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --cream: #faf6ef;
+      --dark: #1c1c1e;
+      --vision-bg: #1c1c1e;
+      --vision-accent: #d4a853;
+      --c1: #c0392b;   /* Tribu */
+      --c2: #e67e22;   /* Tiempo */
+      --c3: #2980b9;   /* Geográfica */
+      --c4: #27ae60;   /* Financiera */
+      --c5: #7d3c98;   /* Propósito */
+      --enabler: #5d6d7e;
+      --radius: 14px;
+      --shadow: 0 4px 20px rgba(0,0,0,0.10);
+    }
+
+    body {
+      background-color: var(--cream);
+      font-family: 'Inter', sans-serif;
+      color: var(--dark);
+      min-height: 100vh;
+      padding: 40px 20px 60px;
+    }
+
+    h1.main-title {
+      font-family: 'Playfair Display', serif;
+      text-align: center;
+      font-size: 1.3rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: #888;
+      margin-bottom: 32px;
+    }
+
+    /* ── VISION ── */
+    .vision-wrap {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      margin-bottom: 0;
+    }
+
+    .vision-card {
+      background: var(--vision-bg);
+      color: #fff;
+      border-radius: var(--radius);
+      padding: 36px 48px;
+      max-width: 860px;
+      width: 100%;
+      text-align: center;
+      box-shadow: var(--shadow);
+      position: relative;
+    }
+
+    .vision-label {
+      font-size: 0.7rem;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: var(--vision-accent);
+      font-weight: 600;
+      margin-bottom: 14px;
+    }
+
+    .vision-text {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.25rem;
+      line-height: 1.7;
+      color: #f5f0e8;
+    }
+
+    .vision-text em {
+      color: var(--vision-accent);
+      font-style: normal;
+      font-weight: 700;
+    }
+
+    /* connector line from vision down */
+    .connector-v {
+      width: 2px;
+      height: 36px;
+      background: linear-gradient(to bottom, #333, #ccc);
+      margin: 0 auto;
+    }
+
+    /* ── GOALS ROW ── */
+    .goals-row {
+      display: flex;
+      gap: 14px;
+      justify-content: center;
+      flex-wrap: wrap;
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+
+    .pillar {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      flex: 1;
+      min-width: 180px;
+      max-width: 210px;
+    }
+
+    .connector-v-small {
+      width: 2px;
+      height: 20px;
+      margin: 0 auto;
+    }
+
+    .goal-card {
+      border-radius: var(--radius);
+      padding: 18px 16px;
+      width: 100%;
+      text-align: center;
+      box-shadow: var(--shadow);
+      cursor: pointer;
+      transition: transform 0.2s, box-shadow 0.2s;
+      position: relative;
+    }
+
+    .goal-card:hover { transform: translateY(-3px); box-shadow: 0 8px 28px rgba(0,0,0,0.15); }
+
+    .goal-emoji { font-size: 1.6rem; display: block; margin-bottom: 8px; }
+    .goal-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: #fff;
+      line-height: 1.3;
+      margin-bottom: 6px;
+    }
+    .goal-kpi {
+      font-size: 0.68rem;
+      color: rgba(255,255,255,0.75);
+      font-weight: 500;
+      letter-spacing: 0.03em;
+    }
+
+    /* ── BETS ── */
+    .bets-col {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      width: 100%;
+      margin-top: 4px;
+    }
+
+    .bet-card {
+      border-radius: 10px;
+      padding: 10px 14px;
+      font-size: 0.75rem;
+      font-weight: 500;
+      line-height: 1.4;
+      color: #fff;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.08);
+      transition: transform 0.15s;
+      cursor: default;
+      opacity: 0.92;
+    }
+    .bet-card:hover { transform: translateX(3px); opacity: 1; }
+
+    /* ── SECTION SEPARATOR ── */
+    .section-label {
+      text-align: center;
+      font-size: 0.62rem;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: #aaa;
+      font-weight: 600;
+      margin: 8px 0 4px;
+    }
+
+    /* ── ENABLERS ── */
+    .enablers-section {
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+
+    .enablers-row {
+      display: flex;
+      gap: 10px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    .enabler-card {
+      background: var(--enabler);
+      color: #fff;
+      border-radius: 10px;
+      padding: 12px 18px;
+      font-size: 0.75rem;
+      font-weight: 500;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      box-shadow: var(--shadow);
+      transition: transform 0.15s;
+    }
+    .enabler-card:hover { transform: translateY(-2px); }
+    .enabler-icon { font-size: 1.1rem; }
+
+    /* ── COLORS PER PILLAR ── */
+    .p1 { background: var(--c1); }
+    .p2 { background: var(--c2); }
+    .p3 { background: var(--c3); }
+    .p4 { background: var(--c4); }
+    .p5 { background: var(--c5); }
+
+    .p1-light { background: rgba(192,57,43,0.82); }
+    .p2-light { background: rgba(230,126,34,0.82); }
+    .p3-light { background: rgba(41,128,185,0.82); }
+    .p4-light { background: rgba(39,174,96,0.82); }
+    .p5-light { background: rgba(125,60,152,0.82); }
+
+    .line-p1 { background: var(--c1); }
+    .line-p2 { background: var(--c2); }
+    .line-p3 { background: var(--c3); }
+    .line-p4 { background: var(--c4); }
+    .line-p5 { background: var(--c5); }
+
+    /* big horizontal rule */
+    .hr { width: 100%; max-width: 1100px; margin: 20px auto; border: none; border-top: 1px dashed #ddd; }
+
+    /* ── ELIMINATION MAP ── */
+    .elim-section {
+      max-width: 1100px;
+      margin: 40px auto 0;
+    }
+
+    .elim-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.1rem;
+      text-align: center;
+      color: var(--dark);
+      margin-bottom: 6px;
+    }
+
+    .elim-subtitle {
+      text-align: center;
+      font-size: 0.75rem;
+      color: #999;
+      margin-bottom: 24px;
+      letter-spacing: 0.05em;
+    }
+
+    .elim-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 16px;
+    }
+
+    .elim-col {
+      border-radius: var(--radius);
+      padding: 20px 18px;
+      background: #fff;
+      box-shadow: var(--shadow);
+    }
+
+    .elim-col-header {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .elim-col-icon { font-size: 1.4rem; }
+
+    .elim-col-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 0.95rem;
+      font-weight: 700;
+    }
+
+    .elim-col-tag {
+      font-size: 0.6rem;
+      font-weight: 600;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      padding: 2px 8px;
+      border-radius: 20px;
+      margin-left: auto;
+    }
+
+    .elim-item {
+      display: flex;
+      gap: 8px;
+      align-items: flex-start;
+      margin-bottom: 10px;
+      font-size: 0.76rem;
+      line-height: 1.5;
+      color: #444;
+    }
+
+    .elim-item::before {
+      content: '→';
+      font-weight: 700;
+      flex-shrink: 0;
+      margin-top: 1px;
+    }
+
+    .elim-area-badge {
+      font-size: 0.6rem;
+      font-weight: 600;
+      padding: 1px 6px;
+      border-radius: 10px;
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+
+    /* col colors */
+    .col-eliminar { border-top: 4px solid #e74c3c; }
+    .col-eliminar .elim-col-title { color: #e74c3c; }
+    .col-eliminar .elim-col-tag { background: #fdecea; color: #e74c3c; }
+    .col-eliminar .elim-item::before { color: #e74c3c; }
+
+    .col-delegar { border-top: 4px solid #e67e22; }
+    .col-delegar .elim-col-title { color: #e67e22; }
+    .col-delegar .elim-col-tag { background: #fef3e8; color: #e67e22; }
+    .col-delegar .elim-item::before { color: #e67e22; }
+
+    .col-simplificar { border-top: 4px solid #2980b9; }
+    .col-simplificar .elim-col-title { color: #2980b9; }
+    .col-simplificar .elim-col-tag { background: #eaf4fb; color: #2980b9; }
+    .col-simplificar .elim-item::before { color: #2980b9; }
+
+    .col-crear { border-top: 4px solid #27ae60; }
+    .col-crear .elim-col-title { color: #27ae60; }
+    .col-crear .elim-col-tag { background: #eafaf1; color: #27ae60; }
+    .col-crear .elim-item::before { color: #27ae60; }
+
+    .badge-trabajo { background: #f0f0f0; color: #666; }
+    .badge-hogar { background: #fff3cd; color: #856404; }
+    .badge-personal { background: #e8f4f8; color: #2980b9; }
+
+    /* ── TABS NAV ── */
+    .tabs {
+      display: flex;
+      justify-content: center;
+      gap: 8px;
+      margin-bottom: 32px;
+    }
+
+    .tab-btn {
+      padding: 10px 24px;
+      border-radius: 30px;
+      border: 2px solid #ddd;
+      background: #fff;
+      font-family: 'Inter', sans-serif;
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+      letter-spacing: 0.05em;
+      transition: all 0.2s;
+      color: #888;
+    }
+
+    .tab-btn.active {
+      background: var(--dark);
+      border-color: var(--dark);
+      color: #fff;
+    }
+
+    .tab-btn:hover:not(.active) {
+      border-color: #999;
+      color: #333;
+    }
+
+    .tab-content { display: none; }
+    .tab-content.active { display: block; }
+
+    /* ── PLAN 2026 ── */
+    .plan-section {
+      max-width: 1200px;
+      margin: 40px auto 0;
+    }
+
+    .plan-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 14px;
+    }
+
+    .quarter-col {
+      border-radius: var(--radius);
+      overflow: hidden;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+    }
+
+    .quarter-header {
+      padding: 18px 16px 14px;
+      color: #fff;
+      text-align: center;
+    }
+
+    .q1-header { background: #2c3e50; }
+    .q2-header { background: #c0392b; }
+    .q3-header { background: #2980b9; }
+    .q4-header { background: #27ae60; }
+
+    .quarter-label {
+      font-size: 0.65rem;
+      font-weight: 700;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      opacity: 0.7;
+      margin-bottom: 2px;
+    }
+
+    .quarter-name {
+      font-family: 'Playfair Display', serif;
+      font-size: 0.95rem;
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+
+    .quarter-theme {
+      font-size: 0.7rem;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      opacity: 0.8;
+    }
+
+    .quarter-body {
+      background: #fff;
+      padding: 16px 14px;
+      flex: 1;
+    }
+
+    .plan-pillar-tag {
+      font-size: 0.62rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 3px 8px;
+      border-radius: 20px;
+      display: inline-block;
+      margin: 10px 0 6px;
+    }
+
+    .plan-item {
+      font-size: 0.74rem;
+      line-height: 1.5;
+      color: #444;
+      padding: 4px 0 4px 12px;
+      border-left: 2px solid #eee;
+      margin-bottom: 5px;
+    }
+
+    .plan-milestone {
+      background: #fffbea;
+      border: 1.5px solid #f6c90e;
+      border-radius: 8px;
+      padding: 8px 12px;
+      font-size: 0.74rem;
+      color: #555;
+      margin: 6px 0 10px;
+      line-height: 1.5;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 4px;
+      align-items: center;
+    }
+
+    .pending-milestone {
+      background: #f5f5f5;
+      border-color: #ccc;
+    }
+
+    .milestone-tag {
+      font-size: 0.58rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      background: #f6c90e;
+      color: #333;
+      padding: 1px 7px;
+      border-radius: 10px;
+    }
+
+    .pending-tag {
+      background: #ddd;
+      color: #666;
+    }
+
+    /* ── DIEGO 2026 ── */
+    .diego-section { max-width: 1100px; margin: 0 auto; padding-top: 20px; }
+
+    .diego-header {
+      background: var(--dark);
+      border-radius: var(--radius);
+      padding: 32px 40px;
+      text-align: center;
+      margin-bottom: 24px;
+      box-shadow: var(--shadow);
+    }
+
+    .diego-meta {
+      font-size: 0.65rem;
+      font-weight: 700;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: var(--vision-accent);
+      margin-bottom: 8px;
+    }
+
+    .diego-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 2.2rem;
+      color: #fff;
+      margin-bottom: 16px;
+      letter-spacing: 0.05em;
+    }
+
+    .diego-propósito {
+      font-size: 0.82rem;
+      color: rgba(255,255,255,0.7);
+      line-height: 1.7;
+      max-width: 680px;
+      margin: 0 auto 20px;
+      font-style: italic;
+    }
+
+    .diego-conceptos { display: flex; justify-content: center; gap: 10px; flex-wrap: wrap; }
+
+    .concepto-tag {
+      background: var(--vision-accent);
+      color: var(--dark);
+      font-size: 0.65rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      padding: 4px 14px;
+      border-radius: 20px;
+    }
+
+    .diego-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+
+    .dim-card {
+      background: #fff;
+      border-radius: 12px;
+      padding: 16px 16px;
+      box-shadow: var(--shadow);
+      border-top: 3px solid #eee;
+    }
+
+    .dim-header {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .dim-icon { font-size: 1.1rem; }
+
+    .dim-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--dark);
+      flex: 1;
+    }
+
+    .dim-link {
+      font-size: 0.8rem;
+      cursor: default;
+      opacity: 0.7;
+    }
+
+    .dim-item {
+      font-size: 0.74rem;
+      color: #555;
+      line-height: 1.5;
+      padding: 3px 0 3px 10px;
+      border-left: 2px solid #eee;
+      margin-bottom: 5px;
+    }
+
+    .dim-bold { font-weight: 700; color: var(--dark); border-left-color: var(--vision-accent); }
+
+    /* dim colors */
+    .dim-salud    { border-top-color: #e74c3c; } .dim-salud .dim-title { color: #e74c3c; }
+    .dim-intelecto{ border-top-color: #2980b9; } .dim-intelecto .dim-title { color: #2980b9; }
+    .dim-emocional{ border-top-color: #8e44ad; } .dim-emocional .dim-title { color: #8e44ad; }
+    .dim-caracter { border-top-color: #2c3e50; } .dim-caracter .dim-title { color: #2c3e50; }
+    .dim-espiritual{border-top-color: #d4a853; } .dim-espiritual .dim-title { color: #b8860b; }
+    .dim-amor     { border-top-color: #e91e63; } .dim-amor .dim-title { color: #e91e63; }
+    .dim-familia  { border-top-color: #c0392b; } .dim-familia .dim-title { color: #c0392b; }
+    .dim-social   { border-top-color: #16a085; } .dim-social .dim-title { color: #16a085; }
+    .dim-finanzas { border-top-color: #27ae60; } .dim-finanzas .dim-title { color: #27ae60; }
+    .dim-carrera  { border-top-color: #e67e22; } .dim-carrera .dim-title { color: #e67e22; }
+    .dim-estilo   { border-top-color: #5d6d7e; } .dim-estilo .dim-title { color: #5d6d7e; }
+    .dim-vision   { border-top-color: #1abc9c; } .dim-vision .dim-title { color: #1abc9c; }
+
+    .diego-footer {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .diego-footer-note {
+      background: #fff;
+      border-radius: 10px;
+      padding: 14px 18px;
+      display: flex;
+      gap: 12px;
+      align-items: flex-start;
+      font-size: 0.76rem;
+      color: #555;
+      line-height: 1.5;
+      box-shadow: var(--shadow);
+    }
+
+    .highlight-note {
+      background: #fffbea;
+      border: 1.5px solid #f6c90e;
+    }
+
+    @media (max-width: 900px) { .diego-grid { grid-template-columns: repeat(2, 1fr); } }
+    @media (max-width: 600px) { .diego-grid { grid-template-columns: 1fr; } .diego-header { padding: 24px 20px; } }
+
+    /* ── HORIZON ── */
+    .horizon-row {
+      display: flex;
+      align-items: stretch;
+      gap: 0;
+      max-width: 860px;
+      margin: 0 auto 12px;
+    }
+
+    .horizon-arrow {
+      display: flex;
+      align-items: center;
+      font-size: 1.4rem;
+      color: #ccc;
+      padding: 0 8px;
+      flex-shrink: 0;
+    }
+
+    .horizon-card {
+      flex: 1;
+      border-radius: var(--radius);
+      padding: 22px 20px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .hc-active { background: var(--dark); color: #fff; }
+    .hc-next   { background: #fff; color: var(--dark); border: 2px solid #ddd; }
+    .hc-future { background: #f5f5f5; color: #888; border: 2px dashed #ddd; }
+
+    .horizon-year {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.6rem;
+      font-weight: 700;
+      line-height: 1;
+    }
+    .hc-active .horizon-year { color: var(--vision-accent); }
+    .hc-next .horizon-year   { color: var(--dark); }
+    .hc-future .horizon-year { color: #bbb; }
+
+    .horizon-name {
+      font-weight: 700;
+      font-size: 0.85rem;
+      letter-spacing: 0.03em;
+    }
+    .hc-active .horizon-name { color: #fff; }
+
+    .horizon-desc {
+      font-size: 0.73rem;
+      line-height: 1.55;
+      margin-top: 4px;
+      flex: 1;
+    }
+    .hc-active .horizon-desc { color: rgba(255,255,255,0.75); }
+    .hc-future .horizon-desc { color: #aaa; }
+
+    .horizon-badge {
+      display: inline-block;
+      font-size: 0.6rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      padding: 3px 10px;
+      border-radius: 20px;
+      margin-top: 8px;
+      width: fit-content;
+    }
+
+    .hc-badge-active { background: var(--vision-accent); color: var(--dark); }
+    .hc-badge-next   { background: #eee; color: #555; }
+    .hc-badge-future { background: #e8e8e8; color: #aaa; }
+
+    /* ── PLAN FOOTER ── */
+    .plan-footer {
+      display: flex;
+      gap: 14px;
+      margin-top: 24px;
+      flex-wrap: wrap;
+    }
+
+    .plan-footer-item {
+      flex: 1;
+      min-width: 200px;
+      background: #fff;
+      border-radius: 10px;
+      padding: 16px 18px;
+      display: flex;
+      gap: 12px;
+      align-items: flex-start;
+      box-shadow: var(--shadow);
+      font-size: 0.75rem;
+      line-height: 1.5;
+      color: #555;
+    }
+
+    .pf-icon { font-size: 1.3rem; flex-shrink: 0; margin-top: 1px; }
+    .plan-footer-item strong { display: block; color: var(--dark); margin-bottom: 2px; font-size: 0.78rem; }
+
+    /* responsive tweak */
+    @media (max-width: 900px) {
+      .plan-grid { grid-template-columns: repeat(2, 1fr); }
+      .horizon-row { flex-direction: column; }
+      .horizon-arrow { display: none; }
+    }
+
+    @media (max-width: 700px) {
+      .vision-card { padding: 24px 20px; }
+      .vision-text { font-size: 1rem; }
+      .pillar { min-width: 150px; }
+      .elim-grid { grid-template-columns: 1fr; }
+      .plan-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <h1 class="main-title">Visión Familiar · Diego & Paz · 2026</h1>
+
+  <!-- TABS NAV -->
+  <div class="tabs">
+    <button class="tab-btn active" onclick="showTab('lvt')">🌳 Árbol de Valor</button>
+    <button class="tab-btn" onclick="showTab('elim')">✂️ Proceso de Eliminación</button>
+    <button class="tab-btn" onclick="showTab('plan')">📅 Plan 2026</button>
+    <button class="tab-btn" onclick="showTab('diego')">⭐ Diego 2026</button>
+  </div>
+
+  <!-- TAB: LVT -->
+  <div id="tab-lvt" class="tab-content active">
+
+  <!-- VISION -->
+  <div class="vision-wrap">
+    <div class="vision-card">
+      <div class="vision-label">Visión</div>
+      <p class="vision-text">
+        "Somos <em>arquitectos</em> de una vida <em>plena</em>: vivimos en libertad, trabajamos con propósito,
+        vibramos en todo lo que hacemos y regeneramos el mundo construyendo una
+        <em>tribu</em> que inspira a otros a encontrar su propio camino."
+      </p>
+    </div>
+    <div class="connector-v"></div>
+    <div class="section-label">Objetivos Estratégicos</div>
+    <div class="connector-v" style="height:10px;"></div>
+  </div>
+
+  <!-- GOALS + BETS -->
+  <div class="goals-row" style="margin-bottom: 0;">
+
+    <!-- PILLAR 1: TRIBU & FAMILIA -->
+    <div class="pillar">
+      <div class="goal-card p1">
+        <span class="goal-emoji">👨‍👩‍👧‍👧</span>
+        <div class="goal-title">Tribu & Familia</div>
+        <div class="goal-kpi">Crianza presente · Comunidad</div>
+      </div>
+      <div class="connector-v-small line-p1"></div>
+      <div class="section-label">Apuestas</div>
+      <div class="bets-col">
+        <div class="bet-card p1-light">Presencia activa en la educación de las niñas</div>
+        <div class="bet-card p1-light">Espacios de reconexión en naturaleza y jardín</div>
+        <div class="bet-card p1-light">Rituales: música, baile, fuego, cantar</div>
+        <div class="bet-card p1-light">Construir y nutrir nuestra red de comunidad/tribu</div>
+        <div class="bet-card p1-light">No quedar vacíos cuando las hijas tomen su camino</div>
+      </div>
+    </div>
+
+    <!-- PILLAR 2: LIBERTAD DE TIEMPO -->
+    <div class="pillar">
+      <div class="goal-card p2">
+        <span class="goal-emoji">⏳</span>
+        <div class="goal-title">Libertad de Tiempo</div>
+        <div class="goal-kpi">20–25h semana · 4 días</div>
+      </div>
+      <div class="connector-v-small line-p2"></div>
+      <div class="section-label">Apuestas</div>
+      <div class="bets-col">
+        <div class="bet-card p2-light">Mañanas relajadas y sin urgencia</div>
+        <div class="bet-card p2-light">Paz: 6h/día · Diego: 5h/día, 4 días/semana</div>
+        <div class="bet-card p2-light">Incorporar espacios de ocio semanales</div>
+        <div class="bet-card p2-light">Deporte familiar y de pareja periódico</div>
+        <div class="bet-card p2-light">Viajes: mínimo 1 cada 3 meses</div>
+      </div>
+    </div>
+
+    <!-- PILLAR 3: LIBERTAD GEOGRÁFICA -->
+    <div class="pillar">
+      <div class="goal-card p3">
+        <span class="goal-emoji">🌍</span>
+        <div class="goal-title">Libertad Geográfica</div>
+        <div class="goal-kpi">Nómades digitales</div>
+      </div>
+      <div class="connector-v-small line-p3"></div>
+      <div class="section-label">Apuestas</div>
+      <div class="bets-col">
+        <div class="bet-card p3-light">Trabajar desde cualquier parte del mundo</div>
+        <div class="bet-card p3-light">Viajes dentro y fuera de Chile (1 c/3 meses)</div>
+        <div class="bet-card p3-light">Sesiones de trabajo en el jardín y exteriores</div>
+        <div class="bet-card p3-light">Mecanismos digitales que generen valor en movimiento</div>
+      </div>
+    </div>
+
+    <!-- PILLAR 4: LIBERTAD FINANCIERA -->
+    <div class="pillar">
+      <div class="goal-card p4">
+        <span class="goal-emoji">💰</span>
+        <div class="goal-title">Libertad Financiera</div>
+        <div class="goal-kpi">USD 1M–2M / año</div>
+      </div>
+      <div class="connector-v-small line-p4"></div>
+      <div class="section-label">Apuestas</div>
+      <div class="bets-col">
+        <div class="bet-card p4-light">Negocio que genere ingresos sin presencia diaria</div>
+        <div class="bet-card p4-light">Equipo de soporte autónomo y confiable</div>
+        <div class="bet-card p4-light">Modelo omnicanal: digital + experiencias en naturaleza</div>
+        <div class="bet-card p4-light">Elegir con quién trabajamos</div>
+        <div class="bet-card p4-light">Diego & Paz trabajan juntos</div>
+      </div>
+    </div>
+
+    <!-- PILLAR 5: PROPÓSITO & PASIÓN -->
+    <div class="pillar">
+      <div class="goal-card p5">
+        <span class="goal-emoji">🔥</span>
+        <div class="goal-title">Propósito & Pasión</div>
+        <div class="goal-kpi">Vibrar · Impactar · Inspirar</div>
+      </div>
+      <div class="connector-v-small line-p5"></div>
+      <div class="section-label">Apuestas</div>
+      <div class="bets-col">
+        <div class="bet-card p5-light">Solo trabajar en lo que nos hace vibrar</div>
+        <div class="bet-card p5-light">Proyectar pasión e inspirar a otros a su camino</div>
+        <div class="bet-card p5-light">Regenerar tierras y generar impacto positivo</div>
+        <div class="bet-card p5-light">Mostrar que hay otro equilibrio posible en la vida</div>
+        <div class="bet-card p5-light">Trabajo que mejore calidad de vida de las personas</div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- ENABLERS -->
+  <hr class="hr" />
+  <div class="enablers-section">
+    <div class="section-label" style="margin-bottom:12px;">Habilitadores</div>
+    <div class="enablers-row">
+      <div class="enabler-card"><span class="enabler-icon">⚙️</span> Modelo de negocio escalable y sistematizado</div>
+      <div class="enabler-card"><span class="enabler-icon">🤝</span> Equipo de soporte confiable y autónomo</div>
+      <div class="enabler-card"><span class="enabler-icon">💪</span> Salud física: deporte, descanso, bienestar</div>
+      <div class="enabler-card"><span class="enabler-icon">📱</span> Presencia digital consolidada</div>
+      <div class="enabler-card"><span class="enabler-icon">🏡</span> Casa en orden (pendientes terminados)</div>
+      <div class="enabler-card"><span class="enabler-icon">🎯</span> Claridad financiera y metas definidas</div>
+      <div class="enabler-card"><span class="enabler-icon">🌱</span> Conexión con la naturaleza y la tierra</div>
+    </div>
+  </div>
+
+  </div><!-- end tab-lvt -->
+
+  <!-- TAB: ELIMINACIÓN -->
+  <div id="tab-elim" class="tab-content">
+    <div class="elim-section">
+      <h2 class="elim-title">Proceso de Eliminación</h2>
+      <p class="elim-subtitle">Para crear el espacio que la visión necesita — antes de agregar, liberamos.</p>
+
+      <div class="elim-grid">
+
+        <!-- ELIMINAR -->
+        <div class="elim-col col-eliminar">
+          <div class="elim-col-header">
+            <span class="elim-col-icon">🗑️</span>
+            <span class="elim-col-title">Eliminar</span>
+            <span class="elim-col-tag">Dejar de hacer</span>
+          </div>
+          <div class="elim-item">
+            <span class="elim-area-badge badge-trabajo">Trabajo</span>
+            Participar en reuniones donde no agrego valor directo
+          </div>
+          <div class="elim-item">
+            <span class="elim-area-badge badge-trabajo">Trabajo</span>
+            Revisión y comunicación del backlog de próximos pasos a toda la empresa
+          </div>
+        </div>
+
+        <!-- DELEGAR -->
+        <div class="elim-col col-delegar">
+          <div class="elim-col-header">
+            <span class="elim-col-icon">🤝</span>
+            <span class="elim-col-title">Delegar</span>
+            <span class="elim-col-tag">Que otro lo haga</span>
+          </div>
+          <div class="elim-item">
+            <span class="elim-area-badge badge-hogar">Hogar</span>
+            Orden y limpieza de la casa → persona de aseo
+          </div>
+          <div class="elim-item">
+            <span class="elim-area-badge badge-hogar">Hogar</span>
+            Orden y limpieza de entornos exteriores → jardinero
+          </div>
+          <div class="elim-item">
+            <span class="elim-area-badge badge-hogar">Hogar</span>
+            Mantención del riego → automatizar o jardinero
+          </div>
+          <div class="elim-item">
+            <span class="elim-area-badge badge-hogar">Hogar</span>
+            Cuidado de las niñas en momentos de autonomía personal → nana o red de confianza
+          </div>
+        </div>
+
+        <!-- SIMPLIFICAR -->
+        <div class="elim-col col-simplificar">
+          <div class="elim-col-header">
+            <span class="elim-col-icon">✂️</span>
+            <span class="elim-col-title">Simplificar</span>
+            <span class="elim-col-tag">Hacer menos, mejor</span>
+          </div>
+          <div class="elim-item">
+            <span class="elim-area-badge badge-trabajo">Trabajo</span>
+            Estructura de reuniones: agenda clara, objetivos definidos, duración acotada
+          </div>
+          <div class="elim-item">
+            <span class="elim-area-badge badge-trabajo">Trabajo</span>
+            Agenda de pacientes: bloques fijos, días definidos, sin fricción semanal (Paz)
+          </div>
+        </div>
+
+        <!-- CREAR -->
+        <div class="elim-col col-crear">
+          <div class="elim-col-header">
+            <span class="elim-col-icon">✨</span>
+            <span class="elim-col-title">Crear</span>
+            <span class="elim-col-tag">Nuevo hábito</span>
+          </div>
+          <div class="elim-item">
+            <span class="elim-area-badge badge-personal">Personal</span>
+            Rutina de deporte y entrenamiento predecible — días y horarios fijos inamovibles
+          </div>
+          <div class="elim-item">
+            <span class="elim-area-badge badge-personal">Personal</span>
+            Lo demás ya está eficientado — mantener y proteger lo que funciona
+          </div>
+        </div>
+
+      </div><!-- end elim-grid -->
+    </div><!-- end elim-section -->
+  </div><!-- end tab-elim -->
+
+  <!-- TAB: PLAN 2026 -->
+  <div id="tab-plan" class="tab-content">
+    <div class="plan-section">
+
+      <!-- Horizonte 3 años -->
+      <h2 class="elim-title">Horizonte 2026 — 2028</h2>
+      <p class="elim-subtitle">La visión es de 3 años. Cada año tiene su propio foco y nivel de ambición.</p>
+
+      <div class="horizon-row">
+        <div class="horizon-card hc-active">
+          <div class="horizon-year">2026</div>
+          <div class="horizon-name">Año de Orden</div>
+          <div class="horizon-desc">Liberar tiempo y energía. Crear los sistemas y hábitos que hacen posible todo lo demás. Explorar el modelo de negocio sin presión.</div>
+          <div class="horizon-badge hc-badge-active">← Estamos aquí</div>
+        </div>
+        <div class="horizon-arrow">→</div>
+        <div class="horizon-card hc-next">
+          <div class="horizon-year">2027</div>
+          <div class="horizon-name">Año de Construcción</div>
+          <div class="horizon-desc">Lanzar y validar el negocio escalable. Construir el equipo. Generar primeros ingresos independientes. Primer año de nómade real por períodos.</div>
+          <div class="horizon-badge hc-badge-next">Año 2</div>
+        </div>
+        <div class="horizon-arrow">→</div>
+        <div class="horizon-card hc-future">
+          <div class="horizon-year">2028</div>
+          <div class="horizon-name">Año de Expansión</div>
+          <div class="horizon-desc">Escalar el negocio. Acercarse a USD 1M+. Libertad geográfica real y sostenida. Impacto comunitario visible. Vivir la visión plena.</div>
+          <div class="horizon-badge hc-badge-future">Año 3</div>
+        </div>
+      </div>
+
+      <!-- Divider -->
+      <div style="text-align:center; margin: 36px 0 10px;">
+        <span style="font-size:0.65rem; font-weight:700; letter-spacing:0.2em; text-transform:uppercase; color:#aaa;">Detalle 2026 — Cuatro trimestres</span>
+      </div>
+
+      <div class="plan-grid">
+
+        <!-- Q1 -->
+        <div class="quarter-col">
+          <div class="quarter-header q1-header">
+            <div class="quarter-label">Q1 · Ene — Mar</div>
+            <div class="quarter-name">Liberar el espacio</div>
+            <div class="quarter-theme">Cimientos domésticos y de tiempo</div>
+          </div>
+          <div class="quarter-body">
+            <div class="plan-pillar-tag" style="background:#fff3cd;color:#856404;">🏡 Hogar</div>
+            <div class="plan-item">Contratar persona de aseo (mín. 2×/semana)</div>
+            <div class="plan-item">Contratar jardinero + automatizar riego</div>
+            <div class="plan-item">Cerrar pendientes: cuarto de rondón, guardapolvo, tapa del water</div>
+
+            <div class="plan-pillar-tag" style="background:#fef3e8;color:#e67e22;">⏳ Tiempo</div>
+            <div class="plan-item">Diego: rediseñar estructura de reuniones — solo las que generan valor</div>
+            <div class="plan-item">Paz: bloquear agenda fija de 4 días, 6h máx, sin negociar</div>
+
+            <div class="plan-pillar-tag" style="background:#fdecea;color:#c0392b;">👨‍👩‍👧‍👧 Tribu</div>
+            <div class="plan-item">Definir y activar red de cuidado para las niñas (nana o personas de confianza)</div>
+            <div class="plan-item">Fijar días inamovibles de deporte familiar y de pareja</div>
+
+            <div class="plan-pillar-tag" style="background:#f3e5f5;color:#7d3c98;">⭐ Diego personal</div>
+            <div class="plan-item">Inscribirse en deporte formal y definir rutina diaria de ejercicio</div>
+            <div class="plan-item">Andino: reestructurar operaciones con orden (reuniones, equipo, margen)</div>
+            <div class="plan-item">Iniciar plan para pagar deudas de corto plazo</div>
+          </div>
+        </div>
+
+        <!-- Q2 -->
+        <div class="quarter-col">
+          <div class="quarter-header q2-header">
+            <div class="quarter-label">Q2 · Abr — Jun</div>
+            <div class="quarter-name">Primer vuelo</div>
+            <div class="quarter-theme">Validar que los sistemas funcionan</div>
+          </div>
+          <div class="quarter-body">
+
+            <div class="plan-milestone">
+              ✈️ <strong>7–13 Abril</strong> — San Pedro de Atacama
+              <span class="milestone-tag">Viaje familiar</span>
+            </div>
+
+            <div class="plan-pillar-tag" style="background:#fdecea;color:#c0392b;">👨‍👩‍👧‍👧 Tribu</div>
+            <div class="plan-item">Segundo viaje del año (dentro de Chile, Junio)</div>
+            <div class="plan-item">Evaluar: ¿funcionó el cuidado delegado sin culpa ni caos?</div>
+
+            <div class="plan-pillar-tag" style="background:#fef3e8;color:#e67e22;">⏳ Tiempo</div>
+            <div class="plan-item">Medir horas reales trabajadas — ¿se acercaron a 25h/semana?</div>
+            <div class="plan-item">Ajustar lo que no funcionó de Q1 sin dramatizar</div>
+
+            <div class="plan-pillar-tag" style="background:#eafaf1;color:#27ae60;">🔥 Propósito</div>
+            <div class="plan-item">Conversación profunda de pareja: ¿qué negocio familiar queremos construir? (explorar, no decidir)</div>
+            <div class="plan-item">Identificar 2–3 ideas que vibren a ambos — proyectos regenerativos y experiencias en naturaleza como candidatos</div>
+
+            <div class="plan-pillar-tag" style="background:#f3e5f5;color:#7d3c98;">⭐ Diego personal</div>
+            <div class="plan-item">Conferencia internacional 1 (AI, negocios o propósito)</div>
+            <div class="plan-item">Primer libro de los 12–24 del año completado y aplicado</div>
+          </div>
+        </div>
+
+        <!-- Q3 -->
+        <div class="quarter-col">
+          <div class="quarter-header q3-header">
+            <div class="quarter-label">Q3 · Jul — Sep</div>
+            <div class="quarter-name">Claridad y dirección</div>
+            <div class="quarter-theme">Elegir el camino del negocio</div>
+          </div>
+          <div class="quarter-body">
+
+            <div class="plan-milestone">
+              📊 <strong>Julio</strong> — Revisión mitad de año
+              <span class="milestone-tag">Hito de revisión</span>
+            </div>
+
+            <div class="plan-pillar-tag" style="background:#eafaf1;color:#27ae60;">🔥 Propósito</div>
+            <div class="plan-item">Elegir una idea de negocio y describir el modelo en 1 página</div>
+            <div class="plan-item">Primer experimento mínimo: conversar con 5 personas que podrían ser clientes</div>
+
+            <div class="plan-pillar-tag" style="background:#eaf4fb;color:#2980b9;">💰 Financiero</div>
+            <div class="plan-item">Entender la brecha: ¿cuánto generan hoy y cuánto falta para el objetivo 2028?</div>
+            <div class="plan-item">Identificar qué trabajo actual puede reducirse o delegarse en 2027</div>
+
+            <div class="plan-pillar-tag" style="background:#fdecea;color:#c0392b;">🌍 Geográfico</div>
+            <div class="plan-item">Tercer viaje del año — primer destino fuera de Chile</div>
+            <div class="plan-item">Testear 1 semana de trabajo 100% remoto fuera de casa</div>
+
+            <div class="plan-pillar-tag" style="background:#f3e5f5;color:#7d3c98;">⭐ Diego personal</div>
+            <div class="plan-item">Andino Labs: consolidar AI development como línea estratégica del negocio</div>
+            <div class="plan-item">Explorar opciones de campo/tierra (30 Ha) — primer scouting</div>
+            <div class="plan-item">Retiro: autoconocimiento, incomodidad buscada</div>
+            <div class="plan-item">Inscripción a maratón (fecha tentativa)</div>
+          </div>
+        </div>
+
+        <!-- Q4 -->
+        <div class="quarter-col">
+          <div class="quarter-header q4-header">
+            <div class="quarter-label">Q4 · Oct — Dic</div>
+            <div class="quarter-name">Cierre y siguiente nivel</div>
+            <div class="quarter-theme">Plantar la semilla del 2027</div>
+          </div>
+          <div class="quarter-body">
+
+            <div class="plan-milestone pending-milestone">
+              🌏 <strong>Octubre</strong> — India (por confirmar)
+              <span class="milestone-tag pending-tag">Por confirmar</span>
+            </div>
+
+            <div class="plan-pillar-tag" style="background:#fdecea;color:#c0392b;">🌍 Geográfico</div>
+            <div class="plan-item">Cuarto viaje del año — cerrar con experiencia significativa</div>
+            <div class="plan-item">Si India: trabajar remotamente al menos 3 días desde allá (primer test real)</div>
+
+            <div class="plan-pillar-tag" style="background:#eafaf1;color:#27ae60;">🔥 Propósito</div>
+            <div class="plan-item">Definir el modelo de negocio 2027 con claridad — qué, para quién, cómo</div>
+            <div class="plan-item">Compartir la visión con personas cercanas — primer acto de inspiración</div>
+
+            <div class="plan-pillar-tag" style="background:#fdecea;color:#c0392b;">👨‍👩‍👧‍👧 Tribu</div>
+            <div class="plan-item">Ritual de cierre de año en familia: reflexión, agradecimiento, celebración</div>
+            <div class="plan-item">Construir juntos el árbol de valor 2027 — el siguiente ciclo comienza</div>
+
+            <div class="plan-pillar-tag" style="background:#f3e5f5;color:#7d3c98;">⭐ Diego personal</div>
+            <div class="plan-item">Conferencia internacional 2</div>
+            <div class="plan-item">Estrategia de real estate definida y en marcha</div>
+            <div class="plan-item">Avanzar hacia USD 1MM — revisar brecha y plan 2027</div>
+            <div class="plan-item">Inscripción o preparación Aconcagua (2027)</div>
+          </div>
+        </div>
+
+      </div><!-- end plan-grid -->
+
+      <!-- Pie de página del plan -->
+      <div class="plan-footer">
+        <div class="plan-footer-item">
+          <span class="pf-icon">🎯</span>
+          <div><strong>Meta real 2026</strong><br>Tener la vida ordenada, el tiempo más libre y claridad sobre el negocio que construirán.</div>
+        </div>
+        <div class="plan-footer-item">
+          <span class="pf-icon">🚀</span>
+          <div><strong>Meta real 2027</strong><br>Negocio lanzado, primeros ingresos escalables, primer año como nómades por períodos.</div>
+        </div>
+        <div class="plan-footer-item">
+          <span class="pf-icon">🌍</span>
+          <div><strong>Meta real 2028</strong><br>Vivir la visión plena — libertad financiera, geográfica y de tiempo de forma sostenida.</div>
+        </div>
+      </div>
+
+    </div><!-- end plan-section -->
+  </div><!-- end tab-plan -->
+
+  <!-- TAB: DIEGO 2026 -->
+  <div id="tab-diego" class="tab-content">
+    <div class="diego-section">
+      <div class="diego-header">
+        <div class="diego-meta">⭐ Diego · 2026</div>
+        <h2 class="diego-title">Abundancia</h2>
+        <p class="diego-propósito">"Seguir sacando el diamante dentro de mí, disfrutando los desafíos que me forjan. Consolidar mi transformación logrando objetivos en mis dimensiones de vida. Traer abundancia, hacerla fluir entre mi familia, socios y amigos."</p>
+        <div class="diego-conceptos">
+          <span class="concepto-tag">Abundancia compartida</span>
+          <span class="concepto-tag">Consolidar y escalar</span>
+          <span class="concepto-tag">Salud y belleza</span>
+        </div>
+      </div>
+
+      <div class="diego-grid">
+
+        <!-- SALUD -->
+        <div class="dim-card dim-salud">
+          <div class="dim-header">
+            <span class="dim-icon">💪</span>
+            <span class="dim-title">Salud & Condición</span>
+            <span class="dim-link" title="Conecta con plan familiar">🌳</span>
+          </div>
+          <div class="dim-item">Ejercicio todos los días</div>
+          <div class="dim-item">Inscribirse en un deporte formal</div>
+          <div class="dim-item">Correr una maratón</div>
+          <div class="dim-item">Correr una ultra maratón</div>
+          <div class="dim-item dim-bold">Subir el Aconcagua</div>
+        </div>
+
+        <!-- INTELECTO -->
+        <div class="dim-card dim-intelecto">
+          <div class="dim-header">
+            <span class="dim-icon">📚</span>
+            <span class="dim-title">Vida Intelectual</span>
+          </div>
+          <div class="dim-item">Estudiar formalmente — ganar una beca</div>
+          <div class="dim-item">Leer entre 12 y 24 libros</div>
+          <div class="dim-item">2 conferencias internacionales</div>
+        </div>
+
+        <!-- EMOCIONAL -->
+        <div class="dim-card dim-emocional">
+          <div class="dim-header">
+            <span class="dim-icon">🧠</span>
+            <span class="dim-title">Vida Emocional</span>
+          </div>
+          <div class="dim-item">Mano de hierro, guante de seda</div>
+          <div class="dim-item">Profundizar en el autoconocimiento — buscar la incomodidad</div>
+          <div class="dim-item dim-bold">Participar de un retiro</div>
+        </div>
+
+        <!-- CARÁCTER -->
+        <div class="dim-card dim-caracter">
+          <div class="dim-header">
+            <span class="dim-icon">🧭</span>
+            <span class="dim-title">Carácter</span>
+          </div>
+          <div class="dim-item">Profundizar los surcos existentes</div>
+          <div class="dim-item">Exponer más mis ideas, valores y principios</div>
+        </div>
+
+        <!-- ESPIRITUAL -->
+        <div class="dim-card dim-espiritual">
+          <div class="dim-header">
+            <span class="dim-icon">✨</span>
+            <span class="dim-title">Vida Espiritual</span>
+          </div>
+          <div class="dim-item">Estudiar más de maestros ascendidos — Jesús en particular</div>
+        </div>
+
+        <!-- AMOR -->
+        <div class="dim-card dim-amor">
+          <div class="dim-header">
+            <span class="dim-icon">❤️</span>
+            <span class="dim-title">Vida Amorosa</span>
+            <span class="dim-link" title="Conecta con plan familiar">🌳</span>
+          </div>
+          <div class="dim-item">Seguir creando vínculos profundos con las personas</div>
+          <div class="dim-item">Expresar amor a mi entorno en sus lenguajes</div>
+        </div>
+
+        <!-- FAMILIAR -->
+        <div class="dim-card dim-familia">
+          <div class="dim-header">
+            <span class="dim-icon">👨‍👩‍👧‍👧</span>
+            <span class="dim-title">Vida Familiar</span>
+            <span class="dim-link" title="Conecta con plan familiar">🌳</span>
+          </div>
+          <div class="dim-item dim-bold">3 viajes con la familia para formar criterio en las niñas</div>
+          <div class="dim-item">Conocer nuevos lugares juntos</div>
+        </div>
+
+        <!-- SOCIAL -->
+        <div class="dim-card dim-social">
+          <div class="dim-header">
+            <span class="dim-icon">🤝</span>
+            <span class="dim-title">Vida Social</span>
+            <span class="dim-link" title="Conecta con plan familiar">🌳</span>
+          </div>
+          <div class="dim-item">Disfrutar los espacios sociales</div>
+          <div class="dim-item">Buscar la intersección</div>
+          <div class="dim-item">Ser auténtico</div>
+          <div class="dim-item">Incorporar personas en mi vida</div>
+          <div class="dim-item">Eliminar personas de mi vida</div>
+        </div>
+
+        <!-- FINANZAS -->
+        <div class="dim-card dim-finanzas">
+          <div class="dim-header">
+            <span class="dim-icon">💰</span>
+            <span class="dim-title">Finanzas</span>
+            <span class="dim-link" title="Conecta con plan familiar">🌳</span>
+          </div>
+          <div class="dim-item dim-bold">USD 1 MM en cuenta</div>
+          <div class="dim-item">Pagar deudas de corto plazo</div>
+          <div class="dim-item">Consolidar estrategia de real estate</div>
+        </div>
+
+        <!-- CARRERA -->
+        <div class="dim-card dim-carrera">
+          <div class="dim-header">
+            <span class="dim-icon">🚀</span>
+            <span class="dim-title">Carrera Profesional</span>
+            <span class="dim-link" title="Conecta con plan familiar">🌳</span>
+          </div>
+          <div class="dim-item">Andino operando con orden</div>
+          <div class="dim-item">10 proyectos con margen en curso, menos de 50 personas</div>
+          <div class="dim-item dim-bold">AI Based Development en Andino Labs — sky rocketing 🔥</div>
+          <div class="dim-item" style="font-size:0.68rem;color:#999;font-style:italic;">Apuesta profesional de Diego en Andino Labs — no el negocio familiar</div>
+        </div>
+
+        <!-- ESTILO -->
+        <div class="dim-card dim-estilo">
+          <div class="dim-header">
+            <span class="dim-icon">🌿</span>
+            <span class="dim-title">Estilo de Vida</span>
+            <span class="dim-link" title="Conecta con plan familiar">🌳</span>
+          </div>
+          <div class="dim-item">Vida sencilla, pero bold</div>
+          <div class="dim-item">Proyectos regenerativos</div>
+          <div class="dim-item">Convertir la casa en un hotel (con servicios)</div>
+        </div>
+
+        <!-- VISIÓN -->
+        <div class="dim-card dim-vision">
+          <div class="dim-header">
+            <span class="dim-icon">🌍</span>
+            <span class="dim-title">Visión de Vida</span>
+            <span class="dim-link" title="Conecta con plan familiar">🌳</span>
+          </div>
+          <div class="dim-item dim-bold">Comprar un campo + 30 Ha</div>
+          <div class="dim-item">Invitar a los amigos al proyecto</div>
+          <div class="dim-item">Vivir conectados a la tierra</div>
+        </div>
+
+      </div><!-- end diego-grid -->
+
+      <div class="diego-footer">
+        <div class="diego-footer-note">
+          <span style="font-size:1rem;">🌳</span>
+          <span>Las dimensiones marcadas con <strong>🌳</strong> conectan directamente con el Plan Familiar 2026–2028</span>
+        </div>
+        <div class="diego-footer-note highlight-note">
+          <span style="font-size:1rem;">🔥</span>
+          <span><strong>Apuestas clave de Diego:</strong> AI Based Development es la jugada profesional de Andino Labs — es su dimensión de carrera. El campo + 30 Ha es el activo central del proyecto de vida regenerativo, y el puente más directo entre la visión personal y la familiar.</span>
+        </div>
+      </div>
+
+    </div><!-- end diego-section -->
+  </div><!-- end tab-diego -->
+
+  <script>
+    function showTab(id) {
+      document.querySelectorAll('.tab-content').forEach(t => t.classList.remove('active'));
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+      document.getElementById('tab-' + id).classList.add('active');
+      event.target.classList.add('active');
+    }
+  </script>
+
+</body>
+</html>
